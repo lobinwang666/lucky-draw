@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>新春摸彩查詢</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+   <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: "#C8102E",
+            primaryDark: "#8B0000",
+            gold: "#D4AF37",
+            goldLight: "#F5E6A8",
+            bgLight: "#FFF5F5",
+            textDark: "#1A1A1A",
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.4s ease-out',
+          },
+		  fontSize: {
+			/* UI KIT 核心 */
+			'display': ['48px', { lineHeight: '1.2', fontWeight: '700' }],
+			'title': ['36px', { lineHeight: '1.3', fontWeight: '600' }],
+			'subtitle': ['24px', { lineHeight: '1.4', fontWeight: '500' }],
+			'body': ['16px', { lineHeight: '1.6' }],
+			'caption': ['14spx', { lineHeight: '1.4' }],
+		  },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0', transform: 'translateY(10px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+
+    /* ===== Glass Card ===== */
+    .glass {
+      backdrop-filter: blur(16px);
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    /* ===== Result Card ===== */
+    .result-card {
+      transition: all 0.3s ease;
+    }
+
+    .result-card.success {
+      box-shadow: 0 0 30px rgba(212,175,55,0.6);
+      border: 1px solid rgba(212,175,55,0.5);
+    }
+
+    .result-card.fail {
+      opacity: 0.75;
+    }
+
+    .result-card.loading {
+      opacity: 0.6;
+    }
+  </style>
+</head>
+
+<body class="text-white">
+
+  <!-- 背景 -->
+  <div class="fixed inset-0 -z-10">
+    <img 
+      src="https://images.unsplash.com/photo-1544427920-c49ccfb85579"
+      class="w-full h-full object-cover"
+    />
+    <div class="absolute inset-0 bg-gradient-to-b from-[#C8102E]/60 to-[#8B0000]/85"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="bg-white shadow-md sticky top-0 z-50 ">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between ">
+      <div class="font-bold text-primary flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+        </svg>
+        LOGO
+      </div>
+      <h1 class="text-xl font-bold text-textDark">新春尾牙摸彩查詢</h1>
+      <div class="w-20"></div> </div>
+  </header>
+ 
+
+
+  <main class="max-w-5xl container mx-auto px-4 py-10 space-y-8">
+
+    <!-- Hero -->
+	
+<section class="relative text-center py-10  space-y-6">
+
+  <!-- Glow 背景 -->
+  <div class="absolute inset-0 flex justify-center">
+    <div class="w-72 h-24 bg-[#D4AF37]/20 blur-3xl rounded-full"></div>
+  </div>
+
+  <!-- 主標 -->
+  <div class="relative inline-block">
+
+    <h3 class="text-display md:text-display font-extrabold tracking-widest text-white">
+      尾牙新春摸彩
+    </h3>
+
+    <!-- 日式裝飾線 -->
+    <div class="flex items-center justify-center gap-3 mt-2">
+      <span class="w-14 h-[4px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent"></span>
+      <span class="text-[#F5E6A8] text-md tracking-[0.3em]">
+        新春好運．即刻揭曉
+      </span>
+      <span class="w-14 h-[4px] bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent"></span>
+    </div>
+
+  </div>
+ <section class="flex justify-center">
+
+      <div class="glass rounded-2xl p-6 w-full max-w-xl shadow-lg">
+
+        <div class="space-y-4">
+
+          <input 
+            id="lotteryInput"
+            type="text"
+            placeholder="輸入您的員工編號或姓名，立即查詢是否中獎"
+            class="w-full px-4 py-3 rounded-xl bg-white/20 placeholder-white/70 outline-none focus:ring-2 focus:ring-[#D4AF37]"
+          />
+
+          <button 
+            onclick="handleSearch()"
+            class="w-full py-3 rounded-xl font-semibold bg-primary hover:bg-primaryDark transition active:scale-95"
+          >
+            祝您中獎(88888有中獎)
+          </button>
+
+        </div>
+
+      </div>
+    </section>
+
+	    <!-- Result -->
+    <section class="flex justify-center">
+      <div id="resultCard"
+        class="result-card glass rounded-2xl p-8 text-center w-full max-w-xl">
+
+        <div id="resultIcon" class="text-4xl mb-3">🎁</div>
+
+        <h3 id="resultTitle" class="text-2xl font-bold">
+          尚未查詢
+        </h3>
+
+        <p id="resultDesc" class="mt-2 text-white/80">
+          請輸入號碼查詢是否中獎
+        </p>
+
+      </div>
+    </section>
+<section id="winnerSection" class="hidden space-y-6">
+
+  <div class="max-w-xl mx-auto space-y-4">
+    
+    <div class="glass rounded-2xl p-6 text-center border border-[#D4AF37]/40 shadow-[0_0_20px_rgba(212,175,55,0.5)]">
+      <div class="text-4xl mb-3">🎉</div>
+      <h4 id="winnerTitle" class="text-xl font-bold">
+        恭喜中獎（頭獎）NT$100,000
+      </h4>
+      <p id="winnerUser" class="text-white/70 mt-2">
+        19541-王*維
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+
+</section>
+ 
+
+   
+	
+
+   
+ <section class="text-center pt-4">
+
+  <div class="inline-block px-6 py-3 rounded-xl backdrop-blur-md bg-white/5 border border-white/10">
+    
+    <h3 class="text-2xl font-semibold tracking-widest text-white">
+      近期中獎名單
+    </h3>
+
+    <div class="mt-2 h-[2px] w-full bg-gradient-to-r from-transparent via-[#D4AF37] to-transparent"></div>
+
+  </div>
+
+</section>
+ <section class="space-y-4 pb-8">
+    
+      <div class="grid md:grid-cols-2 gap-4">
+
+        <!-- item -->
+        <div class="border-left border-b backdrop-blur-md bg-white/10 border border-white/20 rounded-xl p-4 flex justify-between">
+          <span>王*維</span>
+          <span class="text-[#F5E6A8]">頭獎</span>
+        </div>
+
+        <div class="backdrop-blur-md bg-white/10 border border-white/20 rounded-xl p-4 flex justify-between">
+          <span>19541-王*維</span>
+          <span class="text-[#F5E6A8]">二獎</span>
+        </div>
+
+        <div class="backdrop-blur-md bg-white/10 border border-white/20 rounded-xl p-4 flex justify-between">
+          <span>19541-王*維 卡拉米</span>
+          <span class="text-[#F5E6A8]">電四雞</span>
+        </div>
+		
+		<div class="backdrop-blur-md bg-white/10 border border-white/20 rounded-xl p-4 flex justify-between">
+          <span>19541-王*維 卡拉米</span>
+          <span class="text-[#F5E6A8]">NT$20,000</span>
+        </div>
+
+      </div>
+    </section>
+
+  
+  </main>
+
+  <!-- Script -->
+  <script>
+
+    /* ===== Mock API ===== */
+    function mockApi(number) {
+      return new Promise((resolve) => {
+        setTimeout(() => {
+
+          const db = {
+            "A123456": { prize: "頭獎", amount: 100000 },
+            "B456789": { prize: "二獎", amount: 20000 }
+          };
+
+          if (db[number]) {
+            resolve({ success: true, data: db[number] });
+          } else {
+            resolve({ success: false });
+          }
+
+        }, 1100);
+      });
+    }
+
+   
+
+    function renderWinners() {
+      const container = document.getElementById("winnerList");
+
+      container.innerHTML = winners.map(w => `
+        <div class="glass rounded-xl p-4 flex justify-between">
+          <span>${w.number}</span>
+          <span class="text-[#F5E6A8]">${w.prize}</span>
+          <span class="text-white/60 text-sm">${w.date}</span>
+        </div>
+      `).join("");
+    }
+
+    renderWinners();
+
+    /* ===== Result UI ===== */
+    async function handleSearch() {
+  const input = document.getElementById("lotteryInput").value.trim();
+
+  const card = document.getElementById("resultCard");
+  const winnerSection = document.getElementById("winnerSection");
+
+  if (!input) {
+    setDefault();
+    return;
+  }
+
+  setLoading();
+
+  const res = await mockApi(input);
+
+  if (res.success || input === '88888') {
+    setWinner(res.data || {
+      prize: "頭獎",
+      amount: 100000
+    });
+  } else {
+    setFail();
+  }
+
+  function setDefault() {
+    winnerSection.classList.add("hidden");
+    card.classList.remove("hidden");
+
+    card.className = "result-card glass rounded-2xl p-8 text-center w-full max-w-xl";
+    resultIcon.innerText = "🎁";
+    resultTitle.innerText = "尚未查詢";
+    resultDesc.innerText = "請輸入號碼查詢是否中獎";
+  }
+
+  function setLoading() {
+    winnerSection.classList.add("hidden");
+    card.classList.remove("hidden");
+
+    card.className = "result-card loading glass rounded-2xl p-8 text-center w-full max-w-xl";
+    resultIcon.innerText = "⏳";
+    resultTitle.innerText = "查詢中...";
+    resultDesc.innerText = "請稍候";
+  }
+
+  function setWinner(data) {
+    // 🔥 關鍵：隱藏舊卡，顯示新卡
+    card.classList.add("hidden");
+    winnerSection.classList.remove("hidden");
+
+    document.getElementById("winnerTitle").innerText =
+      `恭喜中獎（${data.prize}）NT$${data.amount.toLocaleString()}`;
+
+    document.getElementById("winnerUser").innerText =
+      input;
+  }
+
+  function setFail() {
+    winnerSection.classList.add("hidden");
+    card.classList.remove("hidden");
+
+    card.className = "result-card fail glass rounded-2xl p-8 text-center w-full max-w-xl";
+    resultIcon.innerText = "😢";
+    resultTitle.innerText = "未中獎";
+    resultDesc.innerText = "再接再厲，明年一定中";
+  }
+}
+
+  </script>
+
+</body>
+</html>
